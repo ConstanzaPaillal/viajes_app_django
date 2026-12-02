@@ -1,0 +1,24 @@
+{% extends 'viajes_core/base.html' %}
+
+{% block encabezados %}
+    <th>Nombre</th>
+    <th>RUT</th>
+    <th>Correo</th>
+    <th>Teléfono</th>
+    <th>Nacionalidad</th>
+{% endblock %}
+
+{% block filas %}
+    {% for usuario in usuarios %}
+        <tr>
+            <td>{{ usuario.id }}</td>
+            <td>{{ usuario.nombre }}</td>
+            <td>{{ usuario.rut }}</td>
+            <td>{{ usuario.correo|default:"—" }}</td>
+            <td>{{ usuario.telefono|default:"—" }}</td>
+            <td>{{ usuario.nacionalidad.nombre|default:"—" }}</td>
+        </tr>
+    {% empty %}
+        <tr><td class="vacio" colspan="6">No hay registros para mostrar.</td></tr>
+    {% endfor %}
+{% endblock %}

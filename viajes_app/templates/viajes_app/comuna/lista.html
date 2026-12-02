@@ -1,0 +1,20 @@
+{% extends 'viajes_app/base.html' %}
+
+{% block encabezados %}
+    <th>Código</th>
+    <th>Comuna</th>
+    <th>Provincia</th>
+{% endblock %}
+
+{% block filas %}
+    {% for comuna in comunas %}
+        <tr>
+            <td>{{ comuna.id }}</td>
+            <td>{{ comuna.codigo }}</td>
+            <td>{{ comuna.comuna }}</td>
+            <td>{{ comuna.provincia.provincia }}</td>
+        </tr>
+    {% empty %}
+        <tr><td class="vacio" colspan="4">No hay registros para mostrar.</td></tr>
+    {% endfor %}
+{% endblock %}

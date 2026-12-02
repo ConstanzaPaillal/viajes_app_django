@@ -1,0 +1,20 @@
+{% extends 'viajes_app/base.html' %}
+
+{% block encabezados %}
+    <th>Usuario</th>
+    <th>Destino</th>
+    <th>Agregado</th>
+{% endblock %}
+
+{% block filas %}
+    {% for favorito in favoritos %}
+        <tr>
+            <td>{{ favorito.id }}</td>
+            <td>{{ favorito.usuario.nombre }}</td>
+            <td>{{ favorito.destino.nombre }}</td>
+            <td>{{ favorito.agregado_en|date:"d-m-Y H:i" }}</td>
+        </tr>
+    {% empty %}
+        <tr><td class="vacio" colspan="4">No hay registros para mostrar.</td></tr>
+    {% endfor %}
+{% endblock %}

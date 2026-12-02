@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+<title>Editar Usuario {{ usuario.nombre }}</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>Editar Usuario: {{ usuario.nombre }}</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <form action="" method="post">
+        {% csrf_token %}
+
+        <div class="row">
+            <div class="col">
+                <label for="id_nombre" class="form-label">Nombre:</label>
+                {{ form.nombre }}
+            </div>
+
+            <div class="col">
+                <label for="id_correo" class="form-label">Correo Electrónico:</label>
+                {{ form.correo }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_contrasena" class="form-label">Contraseña:</label>
+                {{ form.contrasena }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col-12 d-flex justify-content-end gap-2">
+                <button type="reset" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scritp %}
+<script>
+</script>
+{% endblock %}

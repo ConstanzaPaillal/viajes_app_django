@@ -1,0 +1,24 @@
+{% extends 'viajes_app/base.html' %}
+
+{% block encabezados %}
+    <th>Usuario</th>
+    <th>Destino</th>
+    <th>Estado</th>
+    <th>Entrada</th>
+    <th>Salida</th>
+{% endblock %}
+
+{% block filas %}
+    {% for reserva in reservas %}
+        <tr>
+            <td>{{ reserva.id }}</td>
+            <td>{{ reserva.usuario.nombre }}</td>
+            <td>{{ reserva.destino.nombre }}</td>
+            <td>{{ reserva.estado.estado }}</td>
+            <td>{{ reserva.fecha_entrada|date:"d-m-Y" }}</td>
+            <td>{{ reserva.fecha_salida|date:"d-m-Y" }}</td>
+        </tr>
+    {% empty %}
+        <tr><td class="vacio" colspan="6">No hay registros para mostrar.</td></tr>
+    {% endfor %}
+{% endblock %}

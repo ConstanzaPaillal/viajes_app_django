@@ -1,0 +1,22 @@
+{% extends 'viajes_app/base.html' %}
+
+{% block encabezados %}
+    <th>Título</th>
+    <th>Usuario</th>
+    <th>Inicio</th>
+    <th>Fin</th>
+{% endblock %}
+
+{% block filas %}
+    {% for itinerario in itinerarios %}
+        <tr>
+            <td>{{ itinerario.id }}</td>
+            <td>{{ itinerario.titulo }}</td>
+            <td>{{ itinerario.usuario.nombre }}</td>
+            <td>{{ itinerario.fecha_inicio|date:"d-m-Y" }}</td>
+            <td>{{ itinerario.fecha_fin|date:"d-m-Y" }}</td>
+        </tr>
+    {% empty %}
+        <tr><td class="vacio" colspan="5">No hay registros para mostrar.</td></tr>
+    {% endfor %}
+{% endblock %}

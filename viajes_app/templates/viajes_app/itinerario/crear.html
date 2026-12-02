@@ -1,0 +1,53 @@
+{% extends 'viajes_core/base.html' %}
+
+{% block titulo %}
+<title>Creación de Itinerario</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="row">
+    <div class="col">
+        <h3>Agregar Itinerario</h3>
+    </div>
+</div>
+<br>
+
+<div class="row">
+    <form action="" method="post">
+        {% csrf_token %}
+
+        <div class="row">
+            <div class="col">
+                <label for="id_nombre" class="form-label">Nombre:</label>
+                {{ form.nombre }}
+            </div>
+
+            <div class="col">
+                <label for="id_usuario" class="form-label">Usuario:</label>
+                {{ form.usuario }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col">
+                <label for="id_descripcion" class="form-label">Descripción:</label>
+                {{ form.descripcion }}
+            </div>
+        </div>
+        <br>
+
+        <div class="row">
+            <div class="col-12 d-flex justify-content-end gap-2">
+                <button type="reset" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+</script>
+{% endblock %}

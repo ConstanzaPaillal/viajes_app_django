@@ -1,0 +1,18 @@
+{% extends 'viajes_app/base.html' %}
+
+{% block encabezados %}
+    <th>Código</th>
+    <th>Región</th>
+{% endblock %}
+
+{% block filas %}
+    {% for region in regiones %}
+        <tr>
+            <td>{{ region.id }}</td>
+            <td>{{ region.codigo }}</td>
+            <td>{{ region.region }}</td>
+        </tr>
+    {% empty %}
+        <tr><td class="vacio" colspan="3">No hay registros para mostrar.</td></tr>
+    {% endfor %}
+{% endblock %}

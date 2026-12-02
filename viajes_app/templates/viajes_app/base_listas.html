@@ -1,0 +1,22 @@
+{% extends 'viajes_app/base_lista.html' %}
+
+{% block encabezados %}
+    <th>Nombre</th>
+    <th>Tipo</th>
+    <th>País</th>
+    <th>Precio referencial</th>
+{% endblock %}
+
+{% block filas %}
+    {% for destino in destinos %}
+        <tr>
+            <td>{{ destino.id }}</td>
+            <td>{{ destino.nombre }}</td>
+            <td>{{ destino.tipo_destino.tipo }}</td>
+            <td>{{ destino.pais.nombre }}</td>
+            <td>...precio...</td>
+        </tr>
+    {% empty %}
+        <tr><td class="vacio" colspan="5">No hay registros para mostrar.</td></tr>
+    {% endfor %}
+{% endblock %}

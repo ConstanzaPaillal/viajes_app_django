@@ -1,0 +1,22 @@
+{% extends 'viajes_app/base.html' %}
+
+{% block encabezados %}
+    <th>Nombre</th>
+    <th>Nacionalidad</th>
+    <th>ISO 2</th>
+    <th>ISO 3</th>
+{% endblock %}
+
+{% block filas %}
+    {% for pais in paises %}
+        <tr>
+            <td>{{ pais.id }}</td>
+            <td>{{ pais.nombre }}</td>
+            <td>{{ pais.nacionalidad }}</td>
+            <td>{{ pais.iso_2 }}</td>
+            <td>{{ pais.iso_3 }}</td>
+        </tr>
+    {% empty %}
+        <tr><td class="vacio" colspan="5">No hay registros para mostrar.</td></tr>
+    {% endfor %}
+{% endblock %}

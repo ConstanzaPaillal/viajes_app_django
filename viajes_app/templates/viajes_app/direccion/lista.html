@@ -1,0 +1,22 @@
+{% extends 'viajes_app/base.html' %}
+
+{% block encabezados %}
+    <th>Calle</th>
+    <th>Número</th>
+    <th>Depto</th>
+    <th>Comuna</th>
+{% endblock %}
+
+{% block filas %}
+    {% for direccion in direcciones %}
+        <tr>
+            <td>{{ direccion.id }}</td>
+            <td>{{ direccion.calle|default:"—" }}</td>
+            <td>{{ direccion.numero|default:"—" }}</td>
+            <td>{{ direccion.departamento|default:"—" }}</td>
+            <td>{{ direccion.comuna.comuna }}</td>
+        </tr>
+    {% empty %}
+        <tr><td class="vacio" colspan="5">No hay registros para mostrar.</td></tr>
+    {% endfor %}
+{% endblock %}

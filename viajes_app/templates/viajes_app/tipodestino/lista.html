@@ -1,0 +1,18 @@
+{% extends 'viajes_core/base.html' %}
+
+{% block encabezados %}
+    <th>Tipo</th>
+    <th>Descripción</th>
+{% endblock %}
+
+{% block filas %}
+    {% for tipo in tipos_destino %}
+        <tr>
+            <td>{{ tipo.id }}</td>
+            <td>{{ tipo.tipo }}</td>
+            <td>{{ tipo.descripcion|default:"—" }}</td>
+        </tr>
+    {% empty %}
+        <tr><td class="vacio" colspan="3">No hay registros para mostrar.</td></tr>
+    {% endfor %}
+{% endblock %}
