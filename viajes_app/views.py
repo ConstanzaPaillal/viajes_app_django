@@ -75,28 +75,28 @@ class TipoDestinoViewSet(viewsets.ModelViewSet):
 
 class TipoDestinoListView(ListView):
     model = mo.TipoDestino
-    template_name = 'viajes_app/tipo_destino/lista.html'
+    template_name = 'viajes_app/tipodestino/lista.html'
 
 class CrearTipoDestino(CreateView):
     form_class = fo.TipoDestinoForm
     model = mo.TipoDestino
     success_url = reverse_lazy('tipodestino_lista')
-    template_name = 'viajes_app/tipo_destino/crear.html'
+    template_name = 'viajes_app/tipodestino/crear.html'
 
 class EditarTipoDestino(UpdateView):
     model = mo.TipoDestino
     form_class = fo.TipoDestinoForm
-    template_name = 'viajes_app/tipo_destino/editar.html'
+    template_name = 'viajes_app/tipodestino/editar.html'
     success_url = reverse_lazy('tipodestino_lista')
 
 class EliminarTipoDestino(DeleteView):
     model = mo.TipoDestino
     success_url = reverse_lazy('tipodestino_lista')
-    template_name = 'viajes_app/tipo_destino/eliminar_tipo_destino.html'
+    template_name = 'viajes_app/tipodestino/eliminar_tipo_destino.html'
 
 class DetalleTipoDestino(DetailView):
     model = mo.TipoDestino
-    template_name = 'viajes_app/tipo_destino/detalle.html'
+    template_name = 'viajes_app/tipodestino/detalle.html'
 
 
 # ---------- Destino ----------
@@ -199,28 +199,28 @@ class ItinerarioDestinoViewSet(viewsets.ModelViewSet):
 
 class ItinerarioDestinoListView(ListView):
     model = mo.ItinerarioDestino
-    template_name = 'viajes_app/itinerario_destino/lista.html'
+    template_name = 'viajes_app/itinerariodestino/lista.html'
 
 class CrearItinerarioDestino(CreateView):
     form_class = fo.ItinerarioDestinoForm
     model = mo.ItinerarioDestino
     success_url = reverse_lazy('itinerariodestino_lista')
-    template_name = 'viajes_app/itinerario_destino/crear.html'
+    template_name = 'viajes_app/itinerariodestino/crear.html'
 
 class EditarItinerarioDestino(UpdateView):
     model = mo.ItinerarioDestino
     form_class = fo.ItinerarioDestinoForm
-    template_name = 'viajes_app/itinerario_destino/editar.html'
+    template_name = 'viajes_app/itinerariodestino/editar.html'
     success_url = reverse_lazy('itinerariodestino_lista')
 
 class EliminarItinerarioDestino(DeleteView):
     model = mo.ItinerarioDestino
     success_url = reverse_lazy('itinerariodestino_lista')
-    template_name = 'viajes_app/itinerario_destino/eliminar_itinerario_destino.html'
+    template_name = 'viajes_app/itinerariodestino/eliminar_itinerario_destino.html'
 
 class DetalleItinerarioDestino(DetailView):
     model = mo.ItinerarioDestino
-    template_name = 'viajes_app/itinerario_destino/detalle.html'
+    template_name = 'viajes_app/itinerariodestino/detalle.html'
 
 # ---------- Estado de reserva ----------
 class EstadoReservaViewSet(viewsets.ModelViewSet):
@@ -229,28 +229,28 @@ class EstadoReservaViewSet(viewsets.ModelViewSet):
 
 class EstadoReservaListView(ListView):
     model = mo.EstadoReserva
-    template_name = 'viajes_app/estado_reserva/lista.html'
+    template_name = 'viajes_app/estadoreserva/lista.html'
 
 class CrearEstadoReserva(CreateView):
     form_class = fo.EstadoReservaForm
     model = mo.EstadoReserva
-    success_url = reverse_lazy('estadoreserva_lista')
-    template_name = 'viajes_app/estado_reserva/crear.html'
+    success_url = reverse_lazy('lista_estados_reserva')
+    template_name = 'viajes_app/estadoreserva/crear.html'
 
 class EditarEstadoReserva(UpdateView):
     model = mo.EstadoReserva
     form_class = fo.EstadoReservaForm
-    template_name = 'viajes_app/estado_reserva/editar.html'
-    success_url = reverse_lazy('estadoreserva_lista')
+    template_name = 'viajes_app/estadoreserva/editar.html'
+    success_url = reverse_lazy('lista_estados_reserva')
 
 class EliminarEstadoReserva(DeleteView):
     model = mo.EstadoReserva
-    success_url = reverse_lazy('estadoreserva_lista')
-    template_name = 'viajes_app/estado_reserva/eliminar_estado_reserva.html'
+    success_url = reverse_lazy('lista_estados_reserva')
+    template_name = 'viajes_app/estadoreserva/eliminar_estado_reserva.html'
 
 class DetalleEstadoReserva(DetailView):
     model = mo.EstadoReserva
-    template_name = 'viajes_app/estado_reserva/detalle.html'
+    template_name = 'viajes_app/estadoreserva/detalle.html'
 
 
 # ---------- Reserva ----------

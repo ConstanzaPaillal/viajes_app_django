@@ -16,20 +16,15 @@
             <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Nombre</th>
+                    <th>Estado</th>
                     <th>Descripción</th>
-                </tr>
-            </thead>
-            <tbody>
-                    <th>Precio referencial</th>
-                    <th class="text-end">Acciones</th>
                 </tr>
             </thead>
             <tbody>
                 {% for estado in object_list %}
                 <tr>
                     <td>{{ estado.id }}</td>
-                    <td>{{ estado.nombre }}</td>
+                    <td>{{ estado.estado }}</td>
                     <td>{{ estado.descripcion }}</td>
                     <td>{% if estado.precio_referencial %}${{ estado.precio_referencial|floatformat:"0g" }}{% else %}—{% endif %}</td>
                     <td class="text-end">

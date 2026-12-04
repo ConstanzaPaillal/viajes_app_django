@@ -1,0 +1,47 @@
+{% extends 'viajes_core/base.html' %}
+
+{% block titulo %}
+<title>Listado de Itinerarios por Destino</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Itinerarios por Destino</h3>
+        <a href="{% url 'crear_itinerariodestino' %}" class="btn btn-primary">Agregar itinerario por destino</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Itinerario</th>
+                    <th>Destino</th>
+                    <th>Orden</th>
+                    <th>Fecha visita</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for destino in object_list %}
+                <tr>
+                    <td>{{ destino.id }}</td>
+                    <td>{{ destino.itinerario }}</td>
+                    <td>{{ destino.destino }}</td>
+                    <td>{{ destino.orden }}</td>
+                    <td>{{ destino.fecha_visita }}</td>
+                    <td class="text-end">
+                        <a href="{% url 'detalle_itinerariodestino' destino.pk %}" class="btn btn-sm btn-info">Ver</a>
+                        <a href="{% url 'editar_itinerariodestino' destino.pk %}" class="btn btn-sm btn-warning">Editar</a>
+                        <a href="{% url 'eliminar_itinerariodestino' destino.pk %}" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="text-center">No hay registros para mostrar.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

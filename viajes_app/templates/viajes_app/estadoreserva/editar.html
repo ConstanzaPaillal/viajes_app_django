@@ -1,12 +1,12 @@
 {% extends 'viajes_core/base.html' %}
 
 {% block titulo %}
-<title>Editar Tipo de Destino</title>
+<title>Editar Estado de Reserva</title>
 {% endblock %}
 
 {% block contenido %}
 <div class="container py-4">
-    <h3 class="mb-4">Editar Tipo de Destino: {{ object.nombre }}</h3>
+    <h3 class="mb-4">Editar Estado de Reserva: {{ object.nombre }}</h3>
 
     <form action="" method="post">
         {% csrf_token %}
@@ -17,22 +17,23 @@
 
         <div class="row mb-3">
             <div class="col-md-6">
-                <label for="{{ form.tipo.id_for_label }}" class="form-label">Nombre del Tipo de Destino:</label>
-                {{ form.tipo }}
-                {% for e in form.tipo.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+                <label for="{{ form.estado.id_for_label }}" class="form-label">Estado:</label>
+                {{ form.estado }}
+                {% for e in form.estado.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
             </div>
         </div>
 
         <div class="row mb-3">
             <div class="col">
-                <label for="{{ form.descripcion.id_for_label }}" class="form-label">Descripción (opcional):</label>
+                <label for="{{ form.descripcion.id_for_label }}" class="form-label">Descripción:</label>
                 {{ form.descripcion }}
                 {% for e in form.descripcion.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
             </div>
         </div>
 
+
         <div class="d-flex justify-content-end gap-2">
-            <a href="{% url 'tipo_destino_lista' %}" class="btn btn-secondary">Cancelar</a>
+            <a href="{% url 'lista_estado_reserva' %}" class="btn btn-secondary">Cancelar</a>
             <button type="submit" class="btn btn-primary">Guardar Cambios</button>
         </div>
     </form>

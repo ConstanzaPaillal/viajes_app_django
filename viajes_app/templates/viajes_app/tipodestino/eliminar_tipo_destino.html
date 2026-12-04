@@ -12,7 +12,7 @@
         {% csrf_token %}
         <p>¿Está seguro de borrar el tipo de destino "{{ object.nombre }}"?</p>
         <div class="d-flex gap-2">
-            <a href="{% url 'tipo_destino_lista' %}" class="btn btn-secondary">Cancelar</a>
+            <a href="{% url 'tipodestino_lista' %}" class="btn btn-secondary">Cancelar</a>
             <button type="submit" class="btn btn-danger">Eliminar</button>
         </div>
     </form>

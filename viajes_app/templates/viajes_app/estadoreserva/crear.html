@@ -1,18 +1,18 @@
 {% extends 'viajes_core/base.html' %}
 
 {% block titulo %}
-<title>Editar Itinerario - Destino</title>
+<title>Creación de Estado de Reserva</title>
 {% endblock %}
 
 {% block contenido %}
 <div class="container py-4">
-    <h3 class="mb-4">Editar Itinerario - Destino: {{ object.nombre }}</h3>
+    <h3 class="mb-4">Agregar Estado de Reserva</h3>
 
     <form action="" method="post">
         {% csrf_token %}
 
         {% if form.errors %}
-        <div class="alert alert-danger">Revisa los campos marcados: los cambios no se guardaron.</div>
+        <div class="alert alert-danger">Revisa los campos marcados: el estado de reserva no se guardó.</div>
         {% endif %}
 
         <div class="row mb-3">
@@ -23,6 +23,7 @@
             </div>
         </div>
 
+
         <div class="row mb-3">
             <div class="col">
                 <label for="{{ form.descripcion.id_for_label }}" class="form-label">Descripción (opcional):</label>
@@ -32,8 +33,8 @@
         </div>
 
         <div class="d-flex justify-content-end gap-2">
-            <a href="{% url 'itinerariodestino_lista' %}" class="btn btn-secondary">Cancelar</a>
-            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+            <a href="{% url 'lista_estado_reserva' %}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Guardar</button>
         </div>
     </form>
 </div>
