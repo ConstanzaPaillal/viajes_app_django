@@ -1,24 +1,55 @@
 {% extends 'viajes_core/base.html' %}
 
-{% block encabezados %}
-    <th>Nombre</th>
-    <th>RUT</th>
-    <th>Correo</th>
-    <th>Teléfono</th>
-    <th>Nacionalidad</th>
+{% block titulo %}
+<title>Listado de Usuarios</title>
 {% endblock %}
 
-{% block filas %}
-    {% for usuario in usuarios %}
-        <tr>
-            <td>{{ usuario.id }}</td>
-            <td>{{ usuario.nombre }}</td>
-            <td>{{ usuario.rut }}</td>
-            <td>{{ usuario.correo|default:"—" }}</td>
-            <td>{{ usuario.telefono|default:"—" }}</td>
-            <td>{{ usuario.nacionalidad.nombre|default:"—" }}</td>
-        </tr>
-    {% empty %}
-        <tr><td class="vacio" colspan="6">No hay registros para mostrar.</td></tr>
-    {% endfor %}
+{% block contenido %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Usuarios</h3>
+        <a href="{% url 'crear_usuario' %}" class="btn btn-primary">Agregar usuario</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>RUT</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Nacionalidad</th>
+                    <th>Fecha de Nacimiento</th>
+                    <th>Contraseña</th>
+                    <th>Descripción</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for usuario in object_list %}
+                <tr>
+                    <td>{{ usuario.id }}</td>
+                    <td>{{ usuario.nombre }}</td>
+                    <td>{{ usuario.rut }}</td>
+                    <td>{{ usuario.correo }}</td>
+                    <td>{{ usuario.telefono }}</td>
+                    <td>{{ usuario.nacionalidad }}</td>
+                    <td>{{ usuario.fecha_nacimiento }}</td>
+                    <td>{{ usuario.contrasena }}</td>
+                    <td>{{ usuario.descripcion }}</td>
+                    <td class="text-end">
+                        <a href="{% url 'detalle_usuario' usuario.pk %}" class="btn btn-sm btn-info">Ver</a>
+                        <a href="{% url 'editar_usuario' usuario.pk %}" class="btn btn-sm btn-warning">Editar</a>
+                        <a href="{% url 'eliminar_usuario' usuario.pk %}" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="text-center">No hay registros para mostrar.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}

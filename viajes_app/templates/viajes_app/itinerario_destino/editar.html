@@ -1,0 +1,40 @@
+{% extends 'viajes_core/base.html' %}
+
+{% block titulo %}
+<title>Editar Itinerario - Destino</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="container py-4">
+    <h3 class="mb-4">Editar Itinerario - Destino: {{ object.nombre }}</h3>
+
+    <form action="" method="post">
+        {% csrf_token %}
+
+        {% if form.errors %}
+        <div class="alert alert-danger">Revisa los campos marcados: los cambios no se guardaron.</div>
+        {% endif %}
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="{{ form.estado.id_for_label }}" class="form-label">Estado de Reserva:</label>
+                {{ form.estado }}
+                {% for e in form.estado.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col">
+                <label for="{{ form.descripcion.id_for_label }}" class="form-label">Descripción (opcional):</label>
+                {{ form.descripcion }}
+                {% for e in form.descripcion.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <a href="{% url 'itinerariodestino_lista' %}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

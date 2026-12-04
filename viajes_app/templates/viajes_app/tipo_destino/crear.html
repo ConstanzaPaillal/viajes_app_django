@@ -1,0 +1,38 @@
+{% extends 'viajes_core/base.html' %}
+
+{% block titulo %}
+<title>Creación de Tipo de Destino</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="container py-4">
+    <h3 class="mb-4">Agregar Tipo de Destino</h3>
+
+    <form action="" method="post">
+        {% csrf_token %}
+
+        {% if form.errors %}
+        <div class="alert alert-danger">Revisa los campos marcados: el tipo de destino no se guardó.</div>
+        {% endif %}
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="{{ form.tipo.id_for_label }}" class="form-label">Nombre del Tipo de Destino:</label>
+                {{ form.tipo }}
+                {% for e in form.tipo.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6">
+                <label for="{{ form.direccion.id_for_label }}" class="form-label">Dirección (opcional):</label>
+                {{ form.direccion }}
+                {% for e in form.direccion.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+            </div>
+        </div>
+
+
+        <div class="d-flex justify-content-end gap-2">
+            <a href="{% url 'tipo_destino_lista' %}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

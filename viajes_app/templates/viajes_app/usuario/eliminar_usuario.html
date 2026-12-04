@@ -1,0 +1,20 @@
+{% extends 'viajes_core/base.html' %}
+
+{% block titulo %}
+<title>Eliminar Usuario</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="container py-4">
+    <h3 class="mb-4">Eliminar Usuario: {{ object.nombre }}</h3>
+
+    <form method="post">
+        {% csrf_token %}
+        <p>¿Está seguro de borrar el usuario "{{ object.nombre }}"?</p>
+        <div class="d-flex gap-2">
+            <a href="{% url 'usuario_lista' %}" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-danger">Eliminar</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

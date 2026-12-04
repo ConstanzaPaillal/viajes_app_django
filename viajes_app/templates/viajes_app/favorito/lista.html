@@ -1,20 +1,45 @@
-{% extends 'viajes_app/base.html' %}
+{% extends 'viajes_core/base.html' %}
 
-{% block encabezados %}
-    <th>Usuario</th>
-    <th>Destino</th>
-    <th>Agregado</th>
+{% block titulo %}
+<title>Listado de Favoritos</title>
 {% endblock %}
 
-{% block filas %}
-    {% for favorito in favoritos %}
-        <tr>
-            <td>{{ favorito.id }}</td>
-            <td>{{ favorito.usuario.nombre }}</td>
-            <td>{{ favorito.destino.nombre }}</td>
-            <td>{{ favorito.agregado_en|date:"d-m-Y H:i" }}</td>
-        </tr>
-    {% empty %}
-        <tr><td class="vacio" colspan="4">No hay registros para mostrar.</td></tr>
-    {% endfor %}
+{% block contenido %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3> Favoritos</h3>
+        <a href="{% url 'crear_favorito' %}" class="btn btn-primary">Agregar favorito</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Destino</th>
+                    <th>Agregado</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for destino in object_list %}
+                <tr>
+                    <td>{{ destino.id }}</td>
+                    <td>{{ destino.usuario }}</td>
+                    <td>{{ destino.destino.nombre }}</td>
+                    <td>{{ destino.fecha_agregado }}</td>
+                    <td class="text-end">
+                        <a href="{% url 'detalle_favorito' destino.pk %}" class="btn btn-sm btn-info">Ver</a>
+                        <a href="{% url 'editar_favorito' destino.pk %}" class="btn btn-sm btn-warning">Editar</a>
+                        <a href="{% url 'eliminar_favorito' destino.pk %}" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="text-center">No hay registros para mostrar.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}

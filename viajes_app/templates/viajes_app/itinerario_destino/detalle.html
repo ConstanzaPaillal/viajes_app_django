@@ -1,0 +1,44 @@
+{% extends 'viajes_core/base.html' %}
+
+{% block titulo %}
+<title>Detalle de {{ object.nombre }}</title>
+{% endblock %}
+
+{% block contenido %}
+<div class="container py-4">
+    <h3 class="mb-4">{{ object.nombre }}</h3>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Itinerario</dt>
+                <dd class="col-sm-9">{{ object.itinerario.nombre }}</dd>
+
+                <dt class="col-sm-3">Destino</dt>
+                <dd class="col-sm-9">{{ object.destino.nombre }}</dd>
+
+                <dt class="col-sm-3">Orden</dt>
+                <dd class="col-sm-9">{{ object.orden }}</dd>
+
+                <dt class="col-sm-3">Fecha destino</dt>
+                <dd class="col-sm-9">{{ object.fecha_visita }}</dd>
+
+                <dt class="col-sm-3">Habilitado</dt>
+                <dd class="col-sm-9">{{ object.habilitado|yesno:"Sí,No" }}</dd>
+
+                <dt class="col-sm-3">Creado</dt>
+                <dd class="col-sm-9">{{ object.created_at|date:"d/m/Y H:i" }}</dd>
+
+                <dt class="col-sm-3">Última actualización</dt>
+                <dd class="col-sm-9">{{ object.updated_at|date:"d/m/Y H:i" }}</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a href="{% url 'itinerariodestino_lista' %}" class="btn btn-secondary">Volver</a>
+        <a href="{% url 'editar_itinerariodestino' object.pk %}" class="btn btn-warning">Editar</a>
+        <a href="{% url 'eliminar_itinerariodestino' object.pk %}" class="btn btn-danger">Eliminar</a>
+    </div>
+</div>
+{% endblock %}
