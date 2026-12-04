@@ -12,6 +12,8 @@ class Pais(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     class Meta:
         db_table_comment = "Información de países del mundo, para asociar a destinos y usuarios."
+    def __str__(self):
+        return self.nombre
 
 class Region(models.Model):
     codigo = models.CharField(max_length=2,null=False)
@@ -21,6 +23,8 @@ class Region(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     class Meta:
         db_table_comment = "Regiones de Chile, data de SUBDERE."
+    def __str__(self):
+        return self.region
 
 class Provincia(models.Model):
     codigo = models.CharField(max_length=3,null=False)
@@ -31,6 +35,8 @@ class Provincia(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     class Meta:
         db_table_comment = "Provincias de Chile, data de SUBDERE. Pertenece a una región específica."
+    def __str__(self):
+        return self.provincia
 
 class Comuna(models.Model):
     codigo = models.CharField(max_length=5,null=False)
@@ -41,6 +47,8 @@ class Comuna(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     class Meta:
         db_table_comment = "Comunas de Chile, data de SUBDERE. Pertenece a una provincia específica."
+    def __str__(self):
+        return self.comuna
 
 class Direccion(models.Model):
     comuna = models.ForeignKey(Comuna,on_delete=models.CASCADE,null=False)
@@ -52,6 +60,8 @@ class Direccion(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     class Meta:
         db_table_comment = "Direcciones asociadas a destinos o usuarios."
+    def __str__(self):
+        return f"{self.calle or ''} {self.numero or ''}, {self.comuna}".strip()
 
 class TipoDestino(models.Model):
     tipo = models.CharField(max_length=30,null=False)
@@ -61,6 +71,8 @@ class TipoDestino(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     class Meta:
         db_table_comment = "Categorías de destino turístico (playa, montaña, ciudad, rural)."
+    def __str__(self):
+        return self.tipo
 
 class Destino(models.Model):
     nombre = models.CharField(max_length=100,null=False)
@@ -74,6 +86,8 @@ class Destino(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     class Meta:
         db_table_comment = "Destinos turísticos disponibles para itinerarios y reservas."
+    def __str__(self):
+        return self.nombre
 
 class Usuario(models.Model):
     nombre = models.CharField(max_length=150,null=False)
@@ -89,6 +103,8 @@ class Usuario(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     class Meta:
         db_table_comment = "Registro de usuarios de la aplicación de viajes."
+    def __str__(self):
+        return self.nombre
 
 class Itinerario(models.Model):
     usuario = models.ForeignKey(Usuario,on_delete=models.CASCADE,null=False)
@@ -100,6 +116,8 @@ class Itinerario(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     class Meta:
         db_table_comment = "Itinerarios de viaje creados por un usuario."
+    def __str__(self):
+        return self.titulo
 
 class ItinerarioDestino(models.Model):
     itinerario = models.ForeignKey(Itinerario,on_delete=models.CASCADE,null=False)
@@ -111,6 +129,8 @@ class ItinerarioDestino(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     class Meta:
         db_table_comment = "Destinos que componen un itinerario, con su orden y fecha de visita."
+    def __str__(self):
+        return f"{self.itinerario} - {self.destino}"
 
 class EstadoReserva(models.Model):
     estado = models.CharField(max_length=30,null=False)
@@ -120,6 +140,8 @@ class EstadoReserva(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     class Meta:
         db_table_comment = "Estados posibles de una reserva (pendiente, confirmada, cancelada)."
+    def __str__(self):
+        return self.estado
 
 class Reserva(models.Model):
     usuario = models.ForeignKey(Usuario,on_delete=models.CASCADE,null=False)
@@ -130,6 +152,8 @@ class Reserva(models.Model):
     fecha_reserva = models.DateTimeField(auto_now_add=True)
     class Meta:
         db_table_comment = "Registro de reservas de destinos realizadas por los usuarios."
+    def __str__(self):
+        return f"Reserva {self.pk} - {self.usuario}"
 
 class Favorito(models.Model):
     usuario = models.ForeignKey(Usuario,on_delete=models.CASCADE,null=False)
@@ -137,3 +161,5 @@ class Favorito(models.Model):
     agregado_en = models.DateTimeField(auto_now_add=True)
     class Meta:
         db_table_comment = "Destinos marcados como favoritos por un usuario."
+    def __str__(self):
+        return f"{self.usuario} - {self.destino}"
